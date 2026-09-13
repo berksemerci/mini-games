@@ -13,6 +13,7 @@ Bu depo, ağırlıklı olarak **JavaScript tabanlı geliştirilen web oyunların
 | [`compball`](./compball/) | CompBall | Oyun alanının rengini seçerek bilgisayara karşı oynanan Canvas tabanlı bir Pong uyarlaması. Oyuncu raketini fare veya dokunmatik hareketlerle kontrol eder. | Çalışır durumda; HTML, CSS, JavaScript, Canvas ve Bootstrap. |
 | [`cuberis`](./cuberis/) | Cuberis | Küp/blok temalı bir web oyunu fikri için oluşturulmuş başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |
 | [`dobisko`](./dobisko/) | Dobisko | Yeni bir mini oyun prototipi için ayrılmış başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |
+| [`download-calc`](./download-calc/) | İndirme Süresi Hesaplayıcı | Dosya boyutu ve bağlantı hızına göre tahmini indirme süresini hesaplayan; Türkçe/İngilizce dil ve açık/koyu tema seçenekleri sunan araç. | Çalışır durumda; HTML, CSS, JavaScript ve `localStorage`. |
 | [`math-poly`](./math-poly/) | Matematik Serüveni | İki oyuncunun zar atarak ilerlediği ve bulunduğu karelerde matematik soruları çözdüğü eğitsel masa oyunu. İlkokul ve ortaokul seviyeleri ile isteğe bağlı süre sınırı içerir. | Çalışır durumda; HTML, CSS ve JavaScript. |
 | [`mcolor-v1`](./mcolor-v1/) | Mcolor | Oyuncunun bir dakika içinde yan yana bulunan aynı renkli kutuları eşleştirerek puan topladığı, Türkçe ve İngilizce seçenekli renk eşleştirme oyunu. | Çalışır durumda; PHP, JavaScript, jQuery ve Canvas. |
 | [`neon-snake`](./neon-snake/) | Neon Snake | Neon görsel stile sahip bir yılan oyunu fikri için oluşturulmuş başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |
@@ -32,6 +33,7 @@ Ardından tarayıcıdan ilgili klasörü açın. Örneğin:
 ```text
 http://localhost:8000/sudoku/
 http://localhost:8000/compball/
+http://localhost:8000/download-calc/
 http://localhost:8000/tic-tac-toe/
 ```
 
@@ -48,8 +50,9 @@ Sonrasında `http://localhost:8000/` adresine gidin.
 - Saf JavaScript ile oyun kuralları ve kullanıcı etkileşimleri
 - Canvas üzerinde çizim, animasyon ve oyun döngüsü
 - DOM yönetimi, modal pencereler ve responsive arayüzler
+- Birim dönüşümleri ve bağlantı hızına göre süre hesaplama
 - Rastgele içerik ve bulmaca üretimi
-- `localStorage` ile tema ve skor/süre bilgilerinin saklanması
+- `localStorage` ile tema, dil ve skor/süre bilgilerinin saklanması
 - PHP ile basit sunucu tarafı akışları
 
 Bazı projeler Google Fonts veya CDN üzerinden sunulan harici kaynakları kullandığından, tüm görsel öğelerin yüklenebilmesi için internet bağlantısı gerekebilir.
