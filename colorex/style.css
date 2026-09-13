@@ -1,0 +1,277 @@
+:root {
+    --bg-color: #C107D3;
+    --text-color: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --sidebar-bg: rgba(0, 0, 0, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* --- DÜZEN (LAYOUT) --- */
+.app-wrapper {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+}
+
+/* --- KART TASARIMI --- */
+.card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 3.5rem;
+    border-radius: 32px;
+    border: 1px solid var(--glass-border);
+    text-align: center;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+}
+
+.title {
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+/* --- INPUT GRUPLARI --- */
+.input-group {
+    margin: 15px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    width: 100%;
+    position: relative;
+}
+
+.label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    opacity: 0.6;
+    margin-bottom: 5px;
+}
+
+.color-input {
+    background: transparent;
+    border: none;
+    color: inherit;
+    text-align: center;
+    outline: none;
+    width: auto;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s;
+    padding-bottom: 5px;
+}
+
+.color-input:focus {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+/* Font Boyutları */
+.big-text {
+    font-size: 4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    width: 100%;
+}
+
+.small-text {
+    font-size: 1.6rem;
+    font-weight: 500;
+    opacity: 0.95;
+    width: 100%;
+}
+
+/* İkon Butonları */
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: inherit;
+    opacity: 0.4;
+    cursor: pointer;
+    padding: 8px;
+    transition: all 0.2s ease;
+    border-radius: 50%;
+}
+
+.icon-btn:hover {
+    opacity: 1;
+    background: rgba(255,255,255,0.1);
+    transform: scale(1.1);
+}
+
+.divider {
+    height: 1px;
+    background: currentColor;
+    opacity: 0.2;
+    margin: 1.5rem 0;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- BUTON --- */
+button#generate-btn {
+    margin-top: 2.5rem;
+    padding: 1.2rem 3.5rem;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 100px;
+    background-color: var(--text-color);
+    color: var(--bg-color);
+    cursor: pointer;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+button#generate-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+button#generate-btn:active {
+    transform: translateY(2px);
+}
+
+/* --- SIDEBAR (SAĞ PANEL) --- */
+/* --- SIDEBAR (SAĞ PANEL) --- */
+.sidebar {
+    width: 380px;
+    background: var(--sidebar-bg);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--glass-border);
+    padding: 2.5rem;
+    
+    /* Flexbox Ayarları */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* <-- BU SATIRI EKLE (Dikey ortalar) */
+    
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    margin-bottom: 2rem;
+}
+
+.sidebar-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.sidebar-desc {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.palette-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.color-box {
+    height: 70px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.color-box:hover {
+    transform: scale(1.02) translateX(5px);
+}
+
+.box-hex {
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-family: monospace;
+}
+
+/* --- TOAST (BİLDİRİM) --- */
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #333;
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-weight: 600;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --- MOBİL --- */
+@media (max-width: 950px) {
+    .app-wrapper {
+        flex-direction: column;
+        overflow-y: auto;
+    }
+    
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-left: none;
+        border-top: 1px solid var(--glass-border);
+        padding: 2rem;
+    }
+
+    .card {
+        padding: 2rem;
+    }
+
+    .big-text { font-size: 3rem; }
+    .small-text { font-size: 1.3rem; }
+    
+    body { overflow-y: auto; }
+}

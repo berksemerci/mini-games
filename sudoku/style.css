@@ -1,0 +1,449 @@
+:root {
+    /* -- LIGHT MODE (Varsayılan) -- */
+    --bg-color: #f3f4f6;
+    --board-bg: #ffffff;
+    --primary: #4a90e2;
+    --highlight: #e2e8f0;
+    --text-color: #1f2937;
+    --thin-line: #cbd5e0;
+    --thick-line: #2c3e50; 
+    --filled-color: #2b6cb0;
+    --error-color: #e53e3e;
+    --modal-bg: rgba(0, 0, 0, 0.7);
+    --select-bg: #ffffff;
+}
+
+/* -- DARK MODE -- */
+body.dark-mode {
+    --bg-color: #111827;
+    --board-bg: #1f2937;
+    --primary: #60a5fa;
+    --highlight: #374151;
+    --text-color: #f3f4f6;
+    --thin-line: #374151;
+    --thick-line: #9ca3af;
+    --filled-color: #93c5fd;
+    --select-bg: #1f2937;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+    user-select: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    max-width: 500px;
+}
+
+/* --- ÜST KISIM (Butonlar) --- */
+.top-bar {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 12px;
+}
+
+.icon-btn {
+    background: var(--board-bg);
+    border: 1px solid var(--thin-line);
+    font-size: 22px;
+    color: var(--text-color);
+    cursor: pointer;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+.icon-btn:hover { 
+    background-color: var(--primary); 
+    color: white;
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.logo-icon {
+    font-size: 36px;
+    color: var(--primary);
+}
+
+h1 {
+    margin: 0;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 36px;
+}
+
+/* --- BİLGİ ALANI --- */
+.game-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* -- CUSTOM SELECT -- */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 160px;
+}
+
+.custom-select {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.custom-select__trigger {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    height: 45px;
+    background: var(--select-bg);
+    border: 2px solid var(--thin-line);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.custom-select__options {
+    position: absolute;
+    display: block;
+    top: 110%;
+    left: 0;
+    right: 0;
+    border: 2px solid var(--thin-line);
+    border-radius: 12px;
+    background: var(--select-bg);
+    transition: all 0.3s;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.custom-select.open .custom-select__options {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: all;
+    transform: translateY(0);
+}
+
+.custom-option {
+    display: block;
+    padding: 12px 15px;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.2s;
+    border-bottom: 1px solid var(--highlight);
+}
+.custom-option:last-child { border-bottom: none; }
+
+.custom-option:hover {
+    background-color: var(--highlight);
+    color: var(--primary);
+}
+.custom-option.selected {
+    color: var(--primary);
+    background-color: var(--highlight);
+    font-weight: 700;
+}
+
+.arrow {
+    position: relative;
+    height: 10px;
+    width: 10px;
+}
+.arrow::before, .arrow::after {
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    width: 0.15rem;
+    height: 100%;
+    transition: all 0.3s;
+    background-color: var(--text-color);
+}
+.arrow::before { left: -3px; transform: rotate(45deg); }
+.arrow::after { left: 3px; transform: rotate(-45deg); }
+.open .arrow::before { left: -3px; transform: rotate(-45deg); }
+.open .arrow::after { left: 3px; transform: rotate(45deg); }
+
+/* -- TIMER -- */
+.timer-box {
+    font-size: 24px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+}
+
+/* --- OYUN TAHTASI --- */
+#board {
+    width: 450px;
+    height: 450px;
+    background-color: var(--thick-line);
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    gap: 0;
+    border: 4px solid var(--thick-line);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    border-radius: 4px;
+}
+
+.tile {
+    background-color: var(--board-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 26px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border-right: 1px solid var(--thin-line);
+    border-bottom: 1px solid var(--thin-line);
+    transition: background-color 0.1s;
+    color: var(--text-color);
+}
+
+/* Kalın Çerçeve Mantığı */
+.tile:nth-child(9n+3), .tile:nth-child(9n+6) {
+    border-right: 4px solid var(--thick-line);
+}
+.tile:nth-child(9n) { border-right: none; }
+.tile:nth-child(n+19):nth-child(-n+27),
+.tile:nth-child(n+46):nth-child(-n+54) {
+    border-bottom: 4px solid var(--thick-line);
+}
+.tile:nth-child(n+73) { border-bottom: none; }
+
+/* Renk Durumları */
+.tile:hover { background-color: var(--highlight); }
+.tile-start { 
+    background-color: var(--highlight); 
+    font-weight: 700;
+    pointer-events: none; 
+}
+.tile-user { color: var(--primary); }
+.tile-selected { background-color: #bfdbfe !important; color: #1e3a8a; }
+body.dark-mode .tile-selected { background-color: #3b82f6 !important; color: white; }
+.tile-error { background-color: #fecaca !important; color: var(--error-color); }
+body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a5; }
+.drag-over { background-color: var(--primary) !important; opacity: 0.5; }
+
+/* --- RAKAM PANELİ --- */
+#digits {
+    width: 450px;
+    margin: 30px auto 10px auto;
+    display: flex;
+    justify-content: space-between;
+}
+
+.number {
+    width: 44px; height: 44px;
+    background-color: var(--board-bg);
+    border: 1px solid var(--thin-line);
+    color: var(--text-color);
+    border-radius: 8px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 22px; font-weight: 600;
+    cursor: grab;
+    transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+.number:hover {
+    border-color: var(--primary);
+    background-color: var(--highlight);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 10px rgba(0,0,0,0.1);
+}
+.number:active { cursor: grabbing; transform: scale(0.95); }
+
+/* --- SKOR VE BUTON --- */
+.high-score {
+    font-size: 14px;
+    color: var(--text-color);
+    opacity: 0.8;
+    margin-bottom: 20px;
+    margin-top: 30px;
+    font-weight: 500;
+}
+
+.controls button {
+    width: 100%;
+    max-width: 280px;
+    padding: 16px 0;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--primary) 0%, #2563eb 100%);
+    color: white;
+    border: none;    
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+    transition: transform 0.1s, box-shadow 0.2s;
+}
+.controls button:hover {
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+    transform: translateY(-2px);
+}
+.controls button:active { transform: scale(0.98); }
+
+/* --- MODAL GENEL --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: var(--modal-bg);
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background-color: var(--board-bg);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 480px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid var(--thin-line);
+    position: relative;
+}
+
+@keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Win Modal Özel */
+.modal-content h2 { color: var(--primary); margin: 0 0 10px 0; font-size: 28px; }
+.modal-content p { font-size: 20px; font-weight: 600; margin-bottom: 25px; }
+
+.modal-content button.btn-primary, 
+.modal-content button[onclick*="closeModal"] {
+    padding: 14px 40px;    
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.2s;
+    width: 100%;
+}
+.modal-content button:hover { filter: brightness(1.1); }
+
+/* --- YARDIM MODALI TASARIMI --- */
+.help-content {
+    text-align: left;
+    max-width: 550px;
+    padding: 30px 40px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--thin-line);
+    padding-bottom: 15px;
+}
+
+.close-icon {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: 0.2s;
+    padding: 0;
+}
+.close-icon:hover { color: var(--error-color); transform: rotate(90deg); }
+
+.help-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 30px 0;
+}
+
+.help-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.help-icon {
+    background-color: var(--highlight);
+    color: var(--primary);
+    min-width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.help-text {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.help-text strong {
+    display: block;
+    font-size: 17px;
+    color: var(--primary);
+    margin-bottom: 3px;
+}

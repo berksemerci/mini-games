@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorex | Modern Renk Stüdyosu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <main class="main-content">
+            <div class="card">
+                <h2 class="title">SEÇİLEN RENK</h2>
+                
+                <div class="color-display">
+                    
+                    <div class="input-group">
+                        <span class="label">HEX</span>
+                        <div class="input-wrapper">
+                            <input type="text" id="hex-input" class="color-input big-text" value="#C107D3" maxlength="7" spellcheck="false">
+                            <button class="icon-btn" onclick="copyToClipboard('hex')" title="Kopyala">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div class="input-group">
+                        <span class="label">RGB</span>
+                        <div class="input-wrapper">
+                            <input type="text" id="rgb-input" class="color-input small-text" value="rgb(193, 7, 211)" spellcheck="false">
+                            <button class="icon-btn" onclick="copyToClipboard('rgb')" title="Kopyala">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <button id="generate-btn">
+                    YENİ RENK BUL
+                </button>
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3 class="sidebar-title">Uyumlu Tonlar</h3>
+                <p class="sidebar-desc">Tasarımınız için renk varyasyonları</p>
+            </div>
+            
+            <div class="palette-grid" id="palette-container">
+                </div>
+        </aside>
+
+    </div>
+
+    <div id="toast" class="toast">Kopyalandı!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>

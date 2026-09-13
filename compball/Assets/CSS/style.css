@@ -1,0 +1,140 @@
+body{
+	 vertical-align: middle;
+}
+.img-fluid{
+	margin-top:25px;
+	height:80%;
+}
+.RowHeader{
+	padding:20px;
+}
+.RowHeaderGame{
+	padding:15px;
+}
+.RowHeaderGame .img-fluid{
+	max-height:200px;
+}
+.PlayGames{
+	margin-top:25px;
+	vertical-align:center;
+}
+.Buttons .btn-info{
+	background-color: #03A678;
+	border-color: #03A678;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-info:hover{
+	background-color: #fff;
+	border-color: #03A678;
+	color: #03A678;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-light{
+	background-color: #4DAf7C;
+	border-color: #4DAf7C;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-light:hover{
+	background-color: #fff;
+	border-color: #4DAf7C;
+	color: #4DAf7C;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-primary{
+	background-color: #87D37C;
+	border-color: #87D37C;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-primary:hover{
+	background-color: #fff;
+	border-color: #87D37C;
+	color: #87D37C;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-secondary{
+	background-color: #008374;
+	border-color: #008374;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-secondary:hover{
+	background-color: #fff;
+	border-color: #008374;
+	color: #008374;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-success{
+	background-color: #7DB4A2;
+	border-color: #7DB4A2;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-success:hover{
+	background-color: #fff;
+	border-color: #7DB4A2;
+	color: #7DB4A2;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-danger{
+	background-color: #92837A;
+	border-color: #92837A;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-danger:hover{
+	background-color: #fff;
+	border-color: #92837A;
+	color: #92837A;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-warning{
+	background-color: #B48C74;
+	border-color: #B48C74;
+	color: #fff;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.Buttons .btn-warning:hover{
+	background-color: #fff;
+	border-color: #B48C74;
+	color: #B48C74;
+	margin: 0 5px 5px 0;
+	min-width: 100px;
+}
+.footer {
+    background: #EEEEEE;
+	text-align: center;
+	position: fixed;
+	left: 0;
+	bottom: 0;
+	width:100%;
+}
+.footer a{
+	color: #282828;
+	font-size: 11px;
+	font-weight:bold;
+	text-decoration: none;
+}
+.footer a:hover{
+	color: #7E7E7E;
+}
+.footer p{
+    color: #282828;
+	font-size: 14px;
+	margin-top: 25px;
+}

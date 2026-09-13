@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Sudoku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="top-bar">        
+        <button id="theme-toggle" class="icon-btn" title="Gece Modu">
+            <i class="ri-moon-line"></i>
+        </button>
+        <button id="help-btn" class="icon-btn" title="Nasıl Oynanır?">
+            <i class="ri-question-mark"></i>
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <i class="ri-grid-fill logo-icon"></i>
+            <h1>Sudoku</h1>
+        </div>
+        
+        <div class="game-info">
+            <div class="custom-select-wrapper">
+                <div class="custom-select">
+                    <div class="custom-select__trigger">
+                        <span>Orta</span>
+                        <div class="arrow"></div>
+                    </div>
+                    <div class="custom-select__options">
+                        <span class="custom-option" data-value="easy">Kolay</span>
+                        <span class="custom-option selected" data-value="medium">Orta</span>
+                        <span class="custom-option" data-value="hard">Zor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timer-box">
+                <i class="ri-time-line" style="font-size: 20px; margin-right: 5px; opacity: 0.6;"></i>
+                <span id="timer">00:00</span>
+            </div>
+        </div>
+
+        <div id="board"></div>
+
+        <div id="digits"></div>
+        
+        <div class="high-score">
+            En İyi Süre: <span id="best-time">--:--</span>
+        </div>
+
+        <div class="controls">
+            <button onclick="newGame()">Yeni Oyun</button>
+        </div>
+    </div>
+
+    <div id="win-modal" class="modal">
+        <div class="modal-content">
+            <h2>Tebrikler! <br>Bulmacayı Çözdünüz!</h2>
+            <p>Süre: <span id="modal-time">00:00</span></p>
+            <button onclick="closeModal()">Yeni Oyun Başlat</button>
+        </div>
+    </div>
+
+    <div id="help-modal" class="modal">
+        <div class="modal-content help-content">
+            <div class="modal-header">
+                <h2>Nasıl Oynanır?</h2>
+                <button class="close-icon" onclick="closeHelpModal()"><i class="ri-close-line"></i></button>
+            </div>
+            <ul class="help-list">
+                <li>
+                    <div class="help-icon"><i class="ri-cursor-fill"></i></div>
+                    <div class="help-text">
+                        <strong>Sayı Yerleştirme</strong>
+                        Boş bir kutuya tıklayın, ardından klavyeden bir sayı tuşlayın veya aşağıdaki panelden bir rakam seçin.
+                    </div>
+                </li>
+                <li>
+                    <div class="help-icon"><i class="ri-drag-move-2-fill"></i></div>
+                    <div class="help-text">
+                        <strong>Sürükle & Bırak</strong>
+                        Aşağıdaki rakamları basılı tutup boş kutuların üzerine sürükleyerek hızlıca hamle yapabilirsiniz.
+                    </div>
+                </li>
+                <li>
+                    <div class="help-icon"><i class="ri-eraser-fill"></i></div>
+                    <div class="help-text">
+                        <strong>Silme İşlemi</strong>
+                        Kendi yazdığınız bir sayıyı silmek için üzerine <b>tekrar tıklayın</b> veya klavyeden <b>Backspace/Delete</b> tuşuna basın.
+                    </div>
+                </li>
+                <li>
+                    <div class="help-icon"><i class="ri-grid-line"></i></div>
+                    <div class="help-text">
+                        <strong>Kurallar</strong>
+                        Her satırda, her sütunda ve kalın çizgilerle ayrılmış her 3x3'lük alanda 1'den 9'a kadar rakamlar sadece bir kez kullanılabilir.
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
