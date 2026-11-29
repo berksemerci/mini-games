@@ -431,6 +431,30 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
 .difficulty-desc { font-size: 14px; opacity: 0.65; }
 
 
+/* ---------- Buy Me a Coffee ---------- */
+.coffee-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-color);
+    text-decoration: none;
+    background: var(--board-bg);
+    border: 1px solid var(--thin-line);
+    border-radius: 50px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: border-color 0.2s, color 0.2s, transform 0.1s;
+}
+.coffee-link i { font-size: 18px; color: #d97706; }
+.coffee-link:hover {
+    border-color: #f59e0b;
+    color: #d97706;
+    transform: translateY(-2px);
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 600px) {
     :root { --thick-border: 3px; }
