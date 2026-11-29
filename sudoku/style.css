@@ -1,5 +1,5 @@
 :root {
-    /* -- LIGHT MODE (Varsayılan) -- */
+    
     --bg-color: #f3f4f6;
     --board-bg: #ffffff;
     --primary: #4a90e2;
@@ -13,7 +13,7 @@
     --select-bg: #ffffff;
 }
 
-/* -- DARK MODE -- */
+
 body.dark-mode {
     --bg-color: #111827;
     --board-bg: #1f2937;
@@ -30,26 +30,36 @@ body.dark-mode {
     box-sizing: border-box;
 }
 
+:root {
+    /* Board/game width: 450px on desktop, shrinks to fit narrow screens */
+    --game-width: min(450px, calc(100vw - 32px));
+    --thick-border: 4px;
+}
+
 body {
     font-family: 'Outfit', sans-serif;
     background-color: var(--bg-color);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    min-height: 100dvh;
     margin: 0;
     color: var(--text-color);
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
     transition: background-color 0.3s, color 0.3s;
 }
 
 .container {
     text-align: center;
-    padding: 20px;
+    padding: 20px 16px;
+    width: 100%;
     max-width: 500px;
 }
 
-/* --- ÜST KISIM (Butonlar) --- */
+
 .top-bar {
     position: absolute;
     top: 20px;
@@ -101,113 +111,34 @@ h1 {
     font-size: 36px;
 }
 
-/* --- BİLGİ ALANI --- */
+
 .game-info {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
-    width: 450px;
+    width: var(--game-width);
     margin-left: auto;
     margin-right: auto;
 }
 
-/* -- CUSTOM SELECT -- */
-.custom-select-wrapper {
-    position: relative;
-    user-select: none;
-    width: 160px;
-}
-
-.custom-select {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-}
-
-.custom-select__trigger {
-    position: relative;
+.difficulty-badge {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0 15px;
+    gap: 8px;
+    padding: 0 16px;
+    height: 45px;
     font-size: 16px;
     font-weight: 600;
     color: var(--text-color);
-    height: 45px;
     background: var(--select-bg);
     border: 2px solid var(--thin-line);
     border-radius: 12px;
-    cursor: pointer;
-    transition: 0.3s;
 }
+.difficulty-badge i { color: var(--primary); font-size: 18px; }
 
-.custom-select__options {
-    position: absolute;
-    display: block;
-    top: 110%;
-    left: 0;
-    right: 0;
-    border: 2px solid var(--thin-line);
-    border-radius: 12px;
-    background: var(--select-bg);
-    transition: all 0.3s;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: 10;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-}
+.timer-icon { font-size: 20px; margin-right: 5px; opacity: 0.6; }
 
-.custom-select.open .custom-select__options {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: all;
-    transform: translateY(0);
-}
-
-.custom-option {
-    display: block;
-    padding: 12px 15px;
-    font-size: 16px;
-    font-weight: 500;
-    color: var(--text-color);
-    cursor: pointer;
-    transition: all 0.2s;
-    border-bottom: 1px solid var(--highlight);
-}
-.custom-option:last-child { border-bottom: none; }
-
-.custom-option:hover {
-    background-color: var(--highlight);
-    color: var(--primary);
-}
-.custom-option.selected {
-    color: var(--primary);
-    background-color: var(--highlight);
-    font-weight: 700;
-}
-
-.arrow {
-    position: relative;
-    height: 10px;
-    width: 10px;
-}
-.arrow::before, .arrow::after {
-    content: "";
-    position: absolute;
-    bottom: 0px;
-    width: 0.15rem;
-    height: 100%;
-    transition: all 0.3s;
-    background-color: var(--text-color);
-}
-.arrow::before { left: -3px; transform: rotate(45deg); }
-.arrow::after { left: 3px; transform: rotate(-45deg); }
-.open .arrow::before { left: -3px; transform: rotate(-45deg); }
-.open .arrow::after { left: 3px; transform: rotate(45deg); }
-
-/* -- TIMER -- */
 .timer-box {
     font-size: 24px;
     font-weight: 600;
@@ -217,10 +148,10 @@ h1 {
     align-items: center;
 }
 
-/* --- OYUN TAHTASI --- */
+
 #board {
-    width: 450px;
-    height: 450px;
+    width: var(--game-width);
+    height: var(--game-width);
     background-color: var(--thick-line);
     display: grid;
     grid-template-columns: repeat(9, 1fr);
@@ -237,29 +168,31 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 26px;
+    font-size: clamp(16px, calc(var(--game-width) / 17), 26px);
     font-weight: 600;
     cursor: pointer;
     width: 100%;
     height: 100%;
+    min-width: 0;
+    min-height: 0;
     border-right: 1px solid var(--thin-line);
     border-bottom: 1px solid var(--thin-line);
     transition: background-color 0.1s;
     color: var(--text-color);
 }
 
-/* Kalın Çerçeve Mantığı */
+
 .tile:nth-child(9n+3), .tile:nth-child(9n+6) {
-    border-right: 4px solid var(--thick-line);
+    border-right: var(--thick-border) solid var(--thick-line);
 }
 .tile:nth-child(9n) { border-right: none; }
 .tile:nth-child(n+19):nth-child(-n+27),
 .tile:nth-child(n+46):nth-child(-n+54) {
-    border-bottom: 4px solid var(--thick-line);
+    border-bottom: var(--thick-border) solid var(--thick-line);
 }
 .tile:nth-child(n+73) { border-bottom: none; }
 
-/* Renk Durumları */
+
 .tile:hover { background-color: var(--highlight); }
 .tile-start { 
     background-color: var(--highlight); 
@@ -273,16 +206,19 @@ body.dark-mode .tile-selected { background-color: #3b82f6 !important; color: whi
 body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a5; }
 .drag-over { background-color: var(--primary) !important; opacity: 0.5; }
 
-/* --- RAKAM PANELİ --- */
+
 #digits {
-    width: 450px;
+    width: var(--game-width);
     margin: 30px auto 10px auto;
     display: flex;
     justify-content: space-between;
+    gap: 6px;
 }
 
 .number {
-    width: 44px; height: 44px;
+    flex: 0 1 44px;
+    min-width: 0;
+    aspect-ratio: 1;
     background-color: var(--board-bg);
     border: 1px solid var(--thin-line);
     color: var(--text-color);
@@ -301,7 +237,7 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
 }
 .number:active { cursor: grabbing; transform: scale(0.95); }
 
-/* --- SKOR VE BUTON --- */
+
 .high-score {
     font-size: 14px;
     color: var(--text-color);
@@ -332,7 +268,7 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
 }
 .controls button:active { transform: scale(0.98); }
 
-/* --- MODAL GENEL --- */
+
 .modal {
     display: none;
     position: fixed;
@@ -363,7 +299,7 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
     to { transform: scale(1); opacity: 1; }
 }
 
-/* Win Modal Özel */
+
 .modal-content h2 { color: var(--primary); margin: 0 0 10px 0; font-size: 28px; }
 .modal-content p { font-size: 20px; font-weight: 600; margin-bottom: 25px; }
 
@@ -382,7 +318,7 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
 }
 .modal-content button:hover { filter: brightness(1.1); }
 
-/* --- YARDIM MODALI TASARIMI --- */
+
 .help-content {
     text-align: left;
     max-width: 550px;
@@ -446,4 +382,93 @@ body.dark-mode .tile-error { background-color: #7f1d1d !important; color: #fca5a
     font-size: 17px;
     color: var(--primary);
     margin-bottom: 3px;
+}
+
+/* ---------- Difficulty modal ---------- */
+.difficulty-content { max-width: 400px; }
+
+.difficulty-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.modal-content p.modal-subtitle {
+    font-size: 15px;
+    font-weight: 400;
+    opacity: 0.75;
+    margin: 0 0 22px 0;
+}
+
+.difficulty-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.difficulty-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    font-family: 'Outfit', sans-serif;
+    color: var(--text-color);
+    background: var(--bg-color);
+    border: 2px solid var(--thin-line);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
+}
+.difficulty-option:hover {
+    border-color: var(--primary);
+    background: var(--highlight);
+}
+.difficulty-option:active { transform: scale(0.98); }
+.difficulty-option.selected { border-color: var(--primary); }
+
+.difficulty-name { font-size: 18px; font-weight: 600; }
+.difficulty-desc { font-size: 14px; opacity: 0.65; }
+
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+    :root { --thick-border: 3px; }
+
+    body { justify-content: flex-start; }
+
+    .top-bar {
+        position: static;
+        align-self: flex-end;
+        padding: 12px 16px 0;
+        gap: 10px;
+    }
+
+    .icon-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .container { padding: 4px 16px 24px; }
+
+    .header { margin-bottom: 18px; gap: 10px; }
+    .logo-icon, h1 { font-size: 28px; }
+
+    .game-info { margin-bottom: 14px; }
+    .difficulty-badge { height: 40px; padding: 0 12px; font-size: 15px; }
+    .timer-box { font-size: 20px; }
+
+    #board { border-width: 3px; }
+
+    #digits { margin: 20px auto 8px; gap: 4px; }
+    .number { font-size: 20px; }
+    .number:hover { transform: none; }
+
+    .high-score { margin-top: 18px; margin-bottom: 16px; }
+    .controls button { padding: 14px 0; font-size: 17px; }
+
+    .modal-content { padding: 24px 20px; }
+    .modal-content h2 { font-size: 24px; }
+    .help-content { padding: 24px 20px; max-height: 85vh; overflow-y: auto; }
 }

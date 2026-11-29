@@ -3,20 +3,25 @@ var tileSelected = null;
 var board = [];
 var solution = [];
 
-// Zamanlayıcı ve Oyun Durumu
+
 var timerInterval;
 var seconds = 0;
 var isGameActive = false;
-var currentDifficulty = "medium";
+var currentDifficulty = null;
+
+const DIFFICULTY_LABELS = { easy: "Kolay", medium: "Orta", hard: "Zor" };
 
 window.onload = function() {
     setupTheme();
-    setupCustomSelect();
     setupHelpModal();
-    newGame();
+    setupDifficultyModal();
+    document.addEventListener('keydown', handleKeyPress);
+    drawEmptyBoard();
+    createDigits();
+    openDifficultyModal();
 };
 
-// --- TEMA AYARLARI ---
+
 function setupTheme() {
     const themeBtn = document.getElementById('theme-toggle');
     const icon = themeBtn.querySelector('i');
@@ -39,7 +44,7 @@ function setupTheme() {
     });
 }
 
-// --- YARDIM MODALI ---
+
 function setupHelpModal() {
     const helpBtn = document.getElementById('help-btn');
     const helpModal = document.getElementById('help-modal');
@@ -48,55 +53,73 @@ function setupHelpModal() {
         helpModal.style.display = "flex";
     });
 
-    // Dışarı tıklama kontrolü (Tüm modallar için)
-    window.onclick = function(event) {
-        if (event.target == helpModal) {
+    
+    window.addEventListener('click', (event) => {
+        if (event.target === helpModal) {
             helpModal.style.display = "none";
         }
-        // Win modal dışına tıklanırsa kapanmaz, butonla kapanır.
-    }
+    });
 }
 
 function closeHelpModal() {
     document.getElementById('help-modal').style.display = "none";
 }
 
-// --- CUSTOM SELECT (DROPDOWN) ---
-function setupCustomSelect() {
-    const wrapper = document.querySelector('.custom-select');
-    const trigger = wrapper.querySelector('.custom-select__trigger');
-    const options = wrapper.querySelectorAll('.custom-option');
-    const triggerSpan = trigger.querySelector('span');
 
-    trigger.addEventListener('click', (e) => {
-        e.stopPropagation(); // Tıklamayı yayma
-        wrapper.classList.toggle('open');
-    });
+function setupDifficultyModal() {
+    const modal = document.getElementById('difficulty-modal');
 
-    options.forEach(option => {
-        option.addEventListener('click', function() {
-            if (!this.classList.contains('selected')) {
-                wrapper.querySelector('.custom-option.selected').classList.remove('selected');
-                this.classList.add('selected');
-                
-                triggerSpan.textContent = this.textContent;
-                currentDifficulty = this.dataset.value;
-                
-                wrapper.classList.remove('open');
-                newGame();
-            }
+    modal.querySelectorAll('.difficulty-option').forEach(option => {
+        option.addEventListener('click', () => {
+            currentDifficulty = option.dataset.value;
+            document.getElementById('difficulty-label').textContent = DIFFICULTY_LABELS[currentDifficulty];
+            modal.style.display = "none";
+            newGame();
         });
     });
 
-    window.addEventListener('click', (e) => {
-        if (!wrapper.contains(e.target)) {
-            wrapper.classList.remove('open');
+    // Backdrop click closes only when there is a game to return to
+    window.addEventListener('click', (event) => {
+        if (event.target === modal && isGameActive) {
+            closeDifficultyModal();
         }
     });
 }
 
-// --- OYUN KURULUMU ---
+function openDifficultyModal() {
+    const modal = document.getElementById('difficulty-modal');
+    document.getElementById('win-modal').style.display = "none";
+
+    // Highlight the current level; allow cancelling only mid-game
+    modal.querySelectorAll('.difficulty-option').forEach(option => {
+        option.classList.toggle('selected', option.dataset.value === currentDifficulty);
+    });
+    document.getElementById('difficulty-close').style.display = isGameActive ? "" : "none";
+
+    modal.style.display = "flex";
+}
+
+function closeDifficultyModal() {
+    if (!isGameActive) return;
+    document.getElementById('difficulty-modal').style.display = "none";
+}
+
+function drawEmptyBoard() {
+    const boardDiv = document.getElementById("board");
+    boardDiv.innerHTML = "";
+    for (let i = 0; i < 81; i++) {
+        const tile = document.createElement("div");
+        tile.classList.add("tile");
+        boardDiv.appendChild(tile);
+    }
+}
+
+
 function newGame() {
+    if (!currentDifficulty) {
+        openDifficultyModal();
+        return;
+    }
     board = Array(9).fill().map(() => Array(9).fill(0));
     solution = Array(9).fill().map(() => Array(9).fill(0));
     document.getElementById("board").innerHTML = "";
@@ -104,7 +127,7 @@ function newGame() {
     
     document.getElementById('win-modal').style.display = "none";
 
-    // Zorluk Ayarı
+    
     let holes = 43;
     if (currentDifficulty === "easy") holes = 30;
     else if (currentDifficulty === "medium") holes = 43;
@@ -123,7 +146,7 @@ function newGame() {
     isGameActive = true;
 }
 
-// --- ZAMANLAYICI & SKOR ---
+
 function startTimer() {
     clearInterval(timerInterval);
     seconds = 0;
@@ -157,7 +180,7 @@ function updateHighScoreDisplay() {
     }
 }
 
-// --- MODAL YÖNETİMİ ---
+
 function showWinModal() {
     const modal = document.getElementById("win-modal");
     document.getElementById("modal-time").innerText = formatTime(seconds);
@@ -165,10 +188,10 @@ function showWinModal() {
 }
 
 function closeModal() {
-    newGame();
+    openDifficultyModal();
 }
 
-// --- OYUN MANTIĞI VE KONTROLLER ---
+
 function checkWin() {
     let isFull = true;
     let hasError = false;
@@ -182,7 +205,7 @@ function checkWin() {
         isGameActive = false;
         clearInterval(timerInterval);
         
-        // Skoru Kaydet
+        
         const currentBest = localStorage.getItem(`sudoku-highscore-${currentDifficulty}`);
         if (!currentBest || seconds < parseInt(currentBest)) {
             localStorage.setItem(`sudoku-highscore-${currentDifficulty}`, seconds);
@@ -217,7 +240,6 @@ function drawBoard() {
             boardDiv.appendChild(tile);
         }
     }
-    document.addEventListener('keydown', handleKeyPress);
 }
 
 function createDigits() {
@@ -255,7 +277,7 @@ function createDigits() {
 function selectTile() {
     if (this.classList.contains("tile-start")) return;
     
-    // Tıkla-Sil Mantığı
+    
     if (tileSelected === this && this.innerText !== "") {
         this.innerText = "";
         this.classList.remove("tile-user", "tile-error");
@@ -298,7 +320,7 @@ function handleKeyPress(e) {
     }
 }
 
-// --- SUDOKU ÜRETİMİ ---
+
 function generateSolution(grid) {
     for (let r = 0; r < 9; r++) {
         for (let c = 0; c < 9; c++) {
