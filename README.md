@@ -9,7 +9,7 @@ Bu depo, ağırlıklı olarak **JavaScript tabanlı geliştirilen web oyunların
 | Klasör | Oyun / Proje | Açıklama | Durum |
 | --- | --- | --- | --- |
 | [`color-blast`](./color-blast/) | Color Blast | Renk odaklı bir mini oyun fikri için ayrılmış başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |
-| [`colorex`](./colorex/) | Colorex | Rastgele renk üreten, HEX ve RGB değerleri arasında çalışan, seçilen rengin açık/koyu tonlarını hazırlayıp panoya kopyalayabilen bir renk stüdyosu deneyi. | Çalışır durumda; HTML, CSS ve JavaScript. |
+| [`colorex`](./colorex/) | Colorex | Tasarımcılar için minimal palet aracı: seçilen ya da rastgele üretilen renk için 5 açık / 5 koyu ton, açılır panelde analog, tamamlayıcı, triadik ve tetradik uyumlu renkler; HEX/RGB/HSL girişi, panoya kopyalama, İngilizce/Türkçe dil seçeneği. | Çalışır durumda; HTML, CSS ve JavaScript. |
 | [`compball`](./compball/) | CompBall | Oyun alanının rengini seçerek bilgisayara karşı oynanan Canvas tabanlı bir Pong uyarlaması. Oyuncu raketini fare veya dokunmatik hareketlerle kontrol eder. | Çalışır durumda; HTML, CSS, JavaScript, Canvas ve Bootstrap. |
 | [`cuberis`](./cuberis/) | Cuberis | Küp/blok temalı bir web oyunu fikri için oluşturulmuş başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |
 | [`dobisko`](./dobisko/) | Dobisko | Yeni bir mini oyun prototipi için ayrılmış başlangıç klasörü. | Planlanıyor; kaynak dosyaları henüz boş. |

@@ -1,66 +1,146 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Colorex | Modern Renk Stüdyosu</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Colorex — a color studio for designers: HEX, RGB and HSL conversion, shades and harmonious palettes.">
+    <meta name="color-scheme" content="light dark">
+    <title>Colorex | Color Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 <body>
 
-    <div class="app-wrapper">
-        
-        <main class="main-content">
-            <div class="card">
-                <h2 class="title">SEÇİLEN RENK</h2>
-                
-                <div class="color-display">
-                    
-                    <div class="input-group">
-                        <span class="label">HEX</span>
-                        <div class="input-wrapper">
-                            <input type="text" id="hex-input" class="color-input big-text" value="#C107D3" maxlength="7" spellcheck="false">
-                            <button class="icon-btn" onclick="copyToClipboard('hex')" title="Kopyala">
-                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+    <!-- ===== Header ===== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="./">
+                <span class="brand-dot" aria-hidden="true"></span>
+                <span class="brand-text">
+                    <span class="brand-name">Colorex</span>
+                    <span class="brand-tagline" data-i18n="brand.tagline">Color Studio</span>
+                </span>
+            </a>
+
+            <div class="header-actions">
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
+                    <button type="button" class="lang-btn" data-lang="tr" aria-pressed="false">TR</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container main">
+
+        <!-- ===== Hero / Selected color ===== -->
+        <section class="card hero" aria-labelledby="hero-title">
+            <h1 id="hero-title" class="visually-hidden" data-i18n="selected.title">Selected color</h1>
+
+            <div id="preview" class="preview">
+                <span class="preview-caption" data-i18n="selected.title" aria-hidden="true">Selected color</span>
+                <span id="preview-name" class="preview-name">#6D28D9</span>
+            </div>
+
+            <div class="controls">
+                <label class="picker" for="color-picker">
+                    <input type="color" id="color-picker" value="#6D28D9">
+                    <span class="picker-title" data-i18n="picker.label">Pick color</span>
+                </label>
+
+                <div class="values">
+                    <div class="value-row">
+                        <label class="value-label" for="hex-input">HEX</label>
+                        <div class="value-field">
+                            <input type="text" id="hex-input" class="value-input" value="#6D28D9" maxlength="7" spellcheck="false" autocomplete="off" autocapitalize="characters">
+                            <button type="button" class="copy-btn" data-copy="hex" aria-label="Copy HEX" title="Copy HEX" data-i18n-aria="copy.hex" data-i18n-title="copy.hex">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             </button>
                         </div>
                     </div>
 
-                    <div class="divider"></div>
-
-                    <div class="input-group">
-                        <span class="label">RGB</span>
-                        <div class="input-wrapper">
-                            <input type="text" id="rgb-input" class="color-input small-text" value="rgb(193, 7, 211)" spellcheck="false">
-                            <button class="icon-btn" onclick="copyToClipboard('rgb')" title="Kopyala">
-                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                    <div class="value-row">
+                        <label class="value-label" for="rgb-input">RGB</label>
+                        <div class="value-field">
+                            <input type="text" id="rgb-input" class="value-input" value="rgb(109, 40, 217)" spellcheck="false" autocomplete="off">
+                            <button type="button" class="copy-btn" data-copy="rgb" aria-label="Copy RGB" title="Copy RGB" data-i18n-aria="copy.rgb" data-i18n-title="copy.rgb">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                             </button>
                         </div>
                     </div>
 
+                    <div class="value-row">
+                        <label class="value-label" for="hsl-input">HSL</label>
+                        <div class="value-field">
+                            <input type="text" id="hsl-input" class="value-input" value="hsl(263, 70%, 50%)" spellcheck="false" autocomplete="off">
+                            <button type="button" class="copy-btn" data-copy="hsl" aria-label="Copy HSL" title="Copy HSL" data-i18n-aria="copy.hsl" data-i18n-title="copy.hsl">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <button id="generate-btn">
-                    YENİ RENK BUL
+                <div class="generate">
+                    <button type="button" id="generate-btn" class="btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line></svg>
+                        <span data-i18n="generate.label">Random Color</span>
+                    </button>
+                    <span class="hint" data-i18n="generate.hint">or press Space</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Shades ===== -->
+        <section class="card section" aria-labelledby="shades-title">
+            <div class="section-head">
+                <h2 id="shades-title" class="section-title" data-i18n="shades.title">Shades</h2>
+                <p class="section-sub" data-i18n="shades.sub">5 lighter · 5 darker — click to copy</p>
+            </div>
+            <div id="shades-container" class="shades"></div>
+        </section>
+
+        <!-- ===== Harmony ===== -->
+        <section class="card section harmony">
+            <h2 class="harmony-heading">
+                <button type="button" id="harmony-toggle" class="harmony-toggle" aria-expanded="false" aria-controls="harmony-panel">
+                    <span class="section-title" data-i18n="harmony.toggle">Harmonious Colors</span>
+                    <svg class="chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
                 </button>
-            </div>
-        </main>
+            </h2>
 
-        <aside class="sidebar">
-            <div class="sidebar-header">
-                <h3 class="sidebar-title">Uyumlu Tonlar</h3>
-                <p class="sidebar-desc">Tasarımınız için renk varyasyonları</p>
-            </div>
-            
-            <div class="palette-grid" id="palette-container">
+            <div id="harmony-panel" class="harmony-panel">
+                <div class="harmony-panel-inner">
+                    <div class="harmony-body">
+                        <p class="harmony-desc" data-i18n="harmony.hint">Click a color to copy · Shift+click or double-click to use it</p>
+                        <div id="harmony-container" class="harmony-grid"></div>
+                    </div>
                 </div>
-        </aside>
+            </div>
+        </section>
 
-    </div>
+    </main>
 
-    <div id="toast" class="toast">Kopyalandı!</div>
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span data-i18n="footer.text">Colorex · a color tool for designers</span>
+            <a class="donate-btn" href="https://buymeacoffee.com/berksemerci" target="_blank" rel="noopener noreferrer">
+                <svg class="donate-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 8h1a4 4 0 0 1 0 8h-1"></path>
+                    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                    <line x1="6" y1="2" x2="6" y2="4"></line>
+                    <line x1="10" y1="2" x2="10" y2="4"></line>
+                    <line x1="14" y1="2" x2="14" y2="4"></line>
+                </svg>
+                <span data-i18n="footer.support">Support the project</span>
+            </a>
+        </div>
+    </footer>
 
-    <script src="script.js"></script>
+    <div id="toast" class="toast" role="status" aria-live="polite">Copied!</div>
+
 </body>
 </html>
