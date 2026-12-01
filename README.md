@@ -7,18 +7,18 @@ Bu depo artık yalnızca bir **dizin** görevi görüyor. Oyunların ve küçük
 ## Projeler
 
 | Oyun / Proje | Açıklama | Teknolojiler | Canlı |
-| --- | --- | --- | --- | --- |
-| Color Blast | Gittikçe zorlaşan, renk desenlerini eşleştirmeye dayalı bulmaca oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/color-blast/) |
-| Colorex | Tasarımcılar için renk stüdyosu: HEX, RGB ve HSL dönüşümü, tonlar ve uyumlu paletler. | HTML, CSS, JavaScript | [Aç](https://berksemerci.com/projects/colorex/) |
-| Cuberis | Düşen blokları döndürüp satırları temizlediğin, Tetris'ten ilham alan oyun. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/cuberis/) |
-| Dobisko | Hayaletlerden kaçıp puan topladığın retro labirent oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/dobisko/) |
-| Download Calculator | Dosya boyutu ve bağlantı hızına göre tahmini indirme süresini hesaplayan araç. | HTML, CSS, JavaScript | [Aç](https://berksemerci.com/projects/download-calculator/) |
-| MathPoly | İlkokul ve ortaokul öğrencileri için iki kişilik matematik masa oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/math-poly/) |
-| Neon Hockey | Duyarlı kontroller ve özel çarpışma fiziğiyle neon stilinde hava hokeyi. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/neon-hockey/) |
-| Neon Snake | Klasik yılan oyununun hızlı, ızgara tabanlı kontrollere sahip neon yorumu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/digi-snake/) |
-| Sudoku | Otomatik üretilen bulmacalar ve birden fazla zorluk seviyesiyle klasik mantık oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/open-sudoku/) |
-| Süper Lig 2026/27 | Bir takım seç, 2026/27 Süper Lig fikstürünün 34 haftasını tahmin et, oluşan puan tablosunu takip edip arkadaşlarınla paylaş. | React, Vite, JavaScript | [Oyna](https://berksemerci.com/projects/super-lig/) |
-| Tic-Tac-Toe | Aynı ekranda iki kişiyle oynanan klasik X-O oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/tic-tac-toe/) |
+| :--- | :--- | :--- | :---: |
+| **Color Blast** | Gittikçe zorlaşan, renk desenlerini eşleştirmeye dayalı bulmaca oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/color-blast/) |
+| **Colorex** | Tasarımcılar için renk stüdyosu: HEX, RGB ve HSL dönüşümü, tonlar ve uyumlu paletler. | HTML, CSS, JavaScript | [Aç](https://berksemerci.com/projects/colorex/) |
+| **Cuberis** | Düşen blokları döndürüp satırları temizlediğin, Tetris'ten ilham alan oyun. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/cuberis/) |
+| **Dobisko** | Hayaletlerden kaçıp puan topladığın retro labirent oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/dobisko/) |
+| **Download Calculator** | Dosya boyutu ve bağlantı hızına göre tahmini indirme süresini hesaplayan araç. | HTML, CSS, JavaScript | [Aç](https://berksemerci.com/projects/download-calculator/) |
+| **MathPoly** | İlkokul ve ortaokul öğrencileri için iki kişilik matematik masa oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/math-poly/) |
+| **Neon Hockey** | Duyarlı kontroller ve özel çarpışma fiziğiyle neon stilinde hava hokeyi. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/neon-hockey/) |
+| **Neon Snake** | Klasik yılan oyununun hızlı, ızgara tabanlı kontrollere sahip neon yorumu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/digi-snake/) |
+| **Sudoku** | Otomatik üretilen bulmacalar ve birden fazla zorluk seviyesiyle klasik mantık oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/open-sudoku/) |
+| **Süper Lig 2026/27** | Bir takım seç, 2026/27 Süper Lig fikstürünün 34 haftasını tahmin et, oluşan puan tablosunu takip edip arkadaşlarınla paylaş. | React, Vite, JavaScript | [Oyna](https://berksemerci.com/projects/super-lig/) |
+| **Tic-Tac-Toe** | Aynı ekranda iki kişiyle oynanan klasik X-O oyunu. | HTML, CSS, JavaScript | [Oyna](https://berksemerci.com/projects/tic-tac-toe/) |
 
 ## Yerel ortamda çalıştırma
 
